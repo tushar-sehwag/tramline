@@ -1,0 +1,9 @@
+services:
+  - type: pserv
+    name: applelink
+    env: ruby
+    region: frankfurt
+    buildCommand: bundle install
+    startCommand: ./bin/prod
+    autoDeploy: true
+    branch: main

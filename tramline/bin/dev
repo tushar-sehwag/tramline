@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -o errexit
+
+if ! command -v overmind &> /dev/null
+then
+  echo "🚨 Please install overmind before running this script! 🚨"
+  exit 0
+fi
+
+overmind start -f Procfile.dev --auto-restart css
