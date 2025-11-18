@@ -1,0 +1,17 @@
+name: Hela - Source Code Security Scan
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+
+jobs:
+  security-code-scan:
+    uses: Groww/hela-github-actions/.github/workflows/hela.yaml@master
+    secrets:
+      HELA_WEBHOOK: ${{ secrets.HELA_COMMON_CHANNEL }}
+      SECURITY_GROWW_TOKEN: ${{secrets.SECURITY_GROWW_TOKEN}}
+      GCR_AUTH_BGV: ${{secrets.GCR_AUTH_BGV}}
+    
