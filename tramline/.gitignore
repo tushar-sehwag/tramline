@@ -31,14 +31,13 @@ bundle/
 !/tmp/storage/.keep
 
 # Ignore master key for decrypting credentials and more.
-/config/master.key
-/config/credentials/staging.key
-.env.development
+# /config/master.key
+# /config/credentials/staging.key
+# .env.development
 .env.test.local
 
 # Ignore IntelliJ things
 .idea
-/config/credentials/production.key
 
 # Ignore Local SSL certificates
 /config/certs/*.pem
