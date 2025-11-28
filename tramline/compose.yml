@@ -61,9 +61,10 @@ services:
   #       condition: service_healthy
 
   ngrok:
-    image: ngrok/ngrok:latest
+    image: ngrok/ngrok:3
     command: [ "http", "https://web:3000", "--log=stdout", "--host-header=rewrite" ]
     env_file: .env.development
+    platform: linux/arm64
     ports:
       - '4040:4040'
     healthcheck:
@@ -76,6 +77,7 @@ services:
   web:
     <<: *backend
     command: bundle exec rails server -p 3000 -b 'ssl://0.0.0.0:3000?key=config/certs/localhost-key.pem&cert=config/certs/localhost.pem'
+    platform: linux/arm64
     ports:
       - '3000:3000'
     healthcheck:
@@ -88,6 +90,7 @@ services:
   css:
     <<: *backend
     command: bundle exec rails tailwindcss:watch
+    platform: linux/arm64
     depends_on:
       web:
         condition: service_healthy
@@ -95,6 +98,7 @@ services:
   worker:
     <<: *backend
     command: bundle exec sidekiq -C config/sidekiq.yml
+    platform: linux/arm64
 
   # postgres:
   #   image: postgres:14
@@ -114,6 +118,7 @@ services:
 
   redis:
     image: redis:6.2-alpine
+    platform: linux/arm64
     volumes:
       - redis:/data
     ports:
@@ -145,6 +150,7 @@ services:
       args:
         RUBY_VERSION: '3.2.0'
     image: applelink-dev:1.0.0
+    platform: linux/arm64
     command: bundle exec guard --no-bundler-warning --no-interactions
     ports:
       - '4000:4000'
