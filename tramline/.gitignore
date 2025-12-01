@@ -40,7 +40,7 @@ bundle/
 .idea
 
 # Ignore Local SSL certificates
-/config/certs/*.pem
+# /config/certs/*.pem
 
 # Ignore asset pipeline files.
 /app/assets/builds/*
